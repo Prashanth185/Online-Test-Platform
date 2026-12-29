@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Test Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Online Test Platform</h1>
+            <p>Secure, Proctored Online Testing</p>
+        </header>
+
+        <main>
+            <div class="card-grid">
+                <!-- Candidate Portal -->
+                <div class="card">
+                    <div class="card-icon">👨‍🎓</div>
+                    <h2>Take Test</h2>
+                    <p>Start your proctored online test</p>
+                    <button class="btn btn-primary" onclick="alert('Test interface coming soon!')">Start Test</button>
+                </div>
+
+                <!-- Admin Portal -->
+                <div class="card">
+                    <div class="card-icon">👨‍💼</div>
+                    <h2>Admin Panel</h2>
+                    <p>Manage tests and view results</p>
+                    <button class="btn btn-secondary" onclick="alert('Admin panel coming soon!')">Admin Login</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <h3>Platform Features</h3>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <span class="feature-icon">🎥</span>
+                        <span>Video Proctoring</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⏱️</span>
+                        <span>Timed Tests</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span>Instant Results</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Secure Environment</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="api-info">
+                <h3>🚀 Backend API Status</h3>
+                <p>Backend is deployed at: <a href="https://online-test-platform-backend.onrender.com" target="_blank">https://online-test-platform-backend.onrender.com</a></p>
+                <button class="btn btn-primary" onclick="testBackend()">Test Backend Connection</button>
+                <div id="api-status"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Online Test Platform. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        async function testBackend() {
+            const statusDiv = document.getElementById('api-status');
+            statusDiv.innerHTML = '<p style="color: #666;">Testing connection...</p>';
+            
+            try {
+                const response = await fetch(API_BASE_URL);
+                const text = await response.text();
+                statusDiv.innerHTML = `<p style="color: green;">✅ Backend is running! Response: ${text}</p>`;
+            } catch (error) {
+                statusDiv.innerHTML = `<p style="color: red;">❌ Failed to connect to backend: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
